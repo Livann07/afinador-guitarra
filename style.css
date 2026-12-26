@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --bg: #0E2529; --surface: #17373C; --line: #35595E;
+  --text: #F5EDDC; --muted: #A9BFBE; --accent: #FF8A65; --good: #8FE3A2;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  height: 100dvh; max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  background: var(--bg); color: var(--text);
+  font: 1rem/1.35 Roboto, system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+html { background: var(--bg); }
+button, input { font: inherit; color: inherit; border: 0; border-radius: 14px; background: var(--surface); min-height: 52px; padding: 0 16px; }
+button { font-weight: 500; cursor: pointer; touch-action: manipulation; }
+button:active { filter: brightness(1.15); }
+button:disabled { opacity: .4; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#tuner-start { margin-top: 8px; }
+.primary { background: var(--accent); color: var(--bg); }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+nav { display: flex; gap: 8px; margin-bottom: 12px; }
+nav button { flex: 1; min-height: 48px; border-radius: 24px; background: none; color: var(--muted); font-size: 1.06rem; }
+nav [aria-selected=true] { background: var(--text); color: var(--bg); }
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tuner { text-align: center; padding-bottom: 16px; overflow-y: auto; }
+.center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.note { font-size: 5.5rem; font-weight: 900; line-height: 1.1; color: var(--muted); }
+#detail { min-height: 1.35em; font-variant-numeric: tabular-nums; }
+#gauge { width: 100%; max-width: 380px; margin: 12px 0; }
+#gauge line { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+#gauge .mid { stroke: var(--text); }
+#needle { color: var(--line); transition: transform .12s ease-out; }
+#gauge #needle line { stroke: currentColor; stroke-width: 5; }
+#needle circle { fill: currentColor; }
+.on #needle { color: var(--accent); }
+.good #needle { color: var(--good); }
+#gauge.good .mid { stroke: var(--good); }
+.status { font-size: 1.35rem; font-weight: 500; min-height: 2.7em; }
+#strings { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 12px 0; }
+#strings button { min-height: 64px; padding: 0; border: 2px solid transparent; white-space: pre-line; }
+#strings .sounding { border-color: var(--accent); }
+#strings .tuned { border-color: var(--good); }
+#strings [aria-pressed=true] { background: var(--text); color: var(--bg); }
+
+#chords { gap: 12px; }
+form, .pair { display: flex; gap: 8px; }
+#query { flex: 1; min-width: 0; }
+#query::placeholder { color: var(--muted); }
+.pair button { flex: 1; }
+#results { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.card { display: flex; align-items: center; gap: 16px; background: var(--surface); border-radius: 20px; padding: 14px 16px 14px 12px; }
+.card > div:last-child { flex: 1; }
+#diagram { width: 128px; height: 146px; }
+.symbol { font-size: 3.6rem; font-weight: 900; line-height: 1.05; }
+#play { background: var(--line); width: 100%; margin-top: 12px; }
+#scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 16px; position: relative; }
+h2 { font-size: .94rem; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+#used { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 20px; scrollbar-width: none; }
+#used figure { flex: none; background: var(--surface); border-radius: 14px; padding: 8px; text-align: center; font-weight: 500; }
+#used svg { display: block; width: 76px; height: 88px; margin-top: 4px; }
+#timeline { display: flex; flex-wrap: wrap; gap: 8px; }
+#timeline button { min-height: 48px; min-width: 56px; padding: 0 12px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+#timeline [aria-current] { background: var(--accent); color: var(--bg); }
+#install { flex: none; margin: 8px 0 12px; }
+
+@media (max-height: 640px) { .note { font-size: 4rem; } #gauge { max-width: 280px; } }

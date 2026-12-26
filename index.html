@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Guitarra</title>
+  <meta name="description" content="Afina tu guitarra y saca los acordes de tus canciones.">
+  <meta name="theme-color" content="#0E2529">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Mi Guitarra">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" id="tab-tuner" aria-controls="tuner" aria-selected="true">Afinador</button>
+    <button role="tab" id="tab-chords" aria-controls="chords" aria-selected="false">Acordes</button>
+  </nav>
+
+  <main id="tuner" role="tabpanel" aria-labelledby="tab-tuner">
+    <div class="center">
+      <p id="note" class="note">–</p>
+      <p id="detail" class="muted"></p>
+      <svg id="gauge" viewBox="-160 -150 320 164" aria-hidden="true"></svg>
+      <p id="tuner-status" class="status" role="status">Para afinar necesito escuchar tu guitarra</p>
+      <button id="tuner-start" class="primary">Empezar a afinar</button>
+    </div>
+    <div id="strings"></div>
+    <p id="hint" class="muted small"></p>
+  </main>
+
+  <main id="chords" role="tabpanel" aria-labelledby="tab-chords" hidden>
+    <form id="search">
+      <input id="query" type="search" placeholder="Canción y artista" aria-label="Canción y artista" enterkeyhint="search" autocomplete="off" required>
+      <button>Buscar</button>
+    </form>
+    <div class="pair">
+      <button id="listen" class="primary">Escuchar</button>
+      <button id="open">Abrir archivo</button>
+      <input id="file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" hidden>
+    </div>
+    <p id="chords-status" class="muted" role="status"></p>
+    <div id="results" hidden>
+      <section class="card">
+        <div id="diagram"></div>
+        <div>
+          <p id="symbol" class="symbol"></p>
+          <p id="spoken" class="muted"></p>
+          <button id="play" hidden>Reproducir</button>
+        </div>
+      </section>
+      <div id="scroll">
+        <h2>Acordes que necesitas</h2>
+        <div id="used"></div>
+        <h2>En orden</h2>
+        <div id="timeline"></div>
+      </div>
+    </div>
+  </main>
+
+  <button id="install" hidden>Instalar en este dispositivo</button>
+  <audio id="audio" hidden></audio>
+</body>
+</html>
